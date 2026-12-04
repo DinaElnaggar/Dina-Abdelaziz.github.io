@@ -1,11 +1,11 @@
 # Dina Abdelaziz Elnaggar - Portfolio
 
-Static GitHub Pages portfolio for Dina Abdelaziz Elnaggar, positioned around backend development, secure APIs, ERP platforms, healthcare software, marketplace systems, AWS integrations, Stripe, and production support.
+Static GitHub Pages portfolio for Dina Abdelaziz Elnaggar, positioned around squad leadership, full stack engineering, AI-assisted development, secure APIs, ERP platforms, healthcare software, marketplace systems, AWS integrations, Stripe, and production support.
 
 ## Features
 
 - Static HTML, CSS, and JavaScript with no build step
-- Backend-focused hero, profile, experience, systems, skills, education, and contact sections
+- Squad lead / full stack hero, profile, experience, systems, skills, education, and contact sections
 - Downloadable CV asset in `assets/Dina-Abdelaziz-Elnaggar-CV.pdf`
 - Responsive navigation and mobile-friendly layout
 - Lightweight scroll reveal, active navigation state, and back-to-top interaction
