@@ -23,14 +23,6 @@ Static GitHub Pages portfolio for Dina Abdelaziz Elnaggar, positioned around squ
 └── styles.css
 ```
 
-## Updating the CV
-
-The CV PDF is generated from `scripts/build_cv.py` (needs `reportlab`):
-
-```bash
-python3 scripts/build_cv.py
-```
-
 ## Local Preview
 
 Run a static server from the project root:
