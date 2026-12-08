@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dina Abdelaziz Elnaggar is a Squad Lead and Full Stack Engineer with 3+ years of experience leading teams and building Laravel, Node.js, REST API, ERP, healthcare, marketplace, and AWS systems.">
+    <meta name="description" content="Dina Abdelaziz Elnaggar is a Squad Lead and Full Stack Engineer with 3+ years of experience leading teams and building Laravel, Node.js, Next.js, REST API, ERP, healthcare, marketplace, and AWS systems.">
     <meta name="author" content="Dina Abdelaziz Elnaggar">
+    <meta name="theme-color" content="#0b0d14">
     <meta property="og:title" content="Dina Abdelaziz Elnaggar - Squad Lead &amp; Full Stack Engineer">
     <meta property="og:description" content="Squad Lead and Full Stack Engineer: leading a dev squad, reviewing code, mentoring engineers, and building secure APIs, healthcare, ERP, and marketplace platforms with AI-assisted development.">
     <meta property="og:type" content="website">
@@ -14,496 +15,423 @@
     <link rel="manifest" href="site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+        // Set theme before paint to avoid a flash.
+        document.documentElement.classList.add('js');
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" data-progress aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow" data-glow aria-hidden="true"></div>
+
     <header class="site-header" data-header>
         <nav class="nav-shell" aria-label="Main navigation">
             <a class="brand" href="#home" aria-label="Dina Abdelaziz Elnaggar home">
                 <span class="brand-mark">DA</span>
-                <span>Dina Elnaggar</span>
+                <span class="brand-name">dina<span class="accent">.</span>elnaggar</span>
             </a>
 
-            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
             <ul id="nav-menu" class="nav-menu" data-nav-menu>
-                <li><a class="nav-link" href="#home">Home</a></li>
-                <li><a class="nav-link" href="#about">Profile</a></li>
-                <li><a class="nav-link" href="#experience">Experience</a></li>
-                <li><a class="nav-link" href="#projects">Systems</a></li>
-                <li><a class="nav-link" href="#skills">Skills</a></li>
-                <li><a class="nav-link" href="#contact">Contact</a></li>
+                <li><a class="nav-link" href="#about"><span class="nav-num">01</span>about</a></li>
+                <li><a class="nav-link" href="#experience"><span class="nav-num">02</span>experience</a></li>
+                <li><a class="nav-link" href="#projects"><span class="nav-num">03</span>work</a></li>
+                <li><a class="nav-link" href="#skills"><span class="nav-num">04</span>stack</a></li>
+                <li><a class="nav-link" href="#contact"><span class="nav-num">05</span>contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" type="button" aria-label="Switch color theme" data-theme-toggle>
+                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                </button>
+                <a class="btn btn-small btn-primary nav-cv" href="assets/Dina-Abdelaziz-Elnaggar-CV.pdf" download>
+                    <i class="fa-solid fa-download" aria-hidden="true"></i> CV
+                </a>
+                <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu" data-nav-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <main>
-        <section id="home" class="hero section-band">
-            <div class="hero-grid">
-                <div class="hero-copy reveal">
-                    <p class="eyebrow">Squad Lead | Full Stack Engineer | Laravel | Node.js | AWS</p>
-                    <h1>Dina Abdelaziz Elnaggar</h1>
-                    <p class="hero-lede">
-                        Squad Lead and Full Stack Engineer with 3+ years of experience. I lead a development squad, review code, unblock and mentor engineers, and stay hands-on building RESTful APIs, ERP platforms, healthcare software, and marketplace/e-commerce solutions.
-                    </p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="assets/Dina-Abdelaziz-Elnaggar-CV.pdf" download>
-                            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                            Download CV
-                        </a>
-                        <a class="btn btn-secondary" href="#projects">
-                            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
-                            View Systems
-                        </a>
-                    </div>
-                    <div class="hero-proof" aria-label="Professional focus areas">
-                        <span>Team leadership</span>
-                        <span>Code review &amp; mentoring</span>
-                        <span>AI-assisted development</span>
-                        <span>HIPAA-aware systems</span>
-                    </div>
+    <main id="main">
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-copy">
+                <p class="status-pill reveal"><span class="status-dot"></span> Open to squad lead &amp; full stack roles</p>
+                <p class="mono hello reveal">Hi, I'm</p>
+                <h1 class="reveal">Dina Abdelaziz<br><span class="gradient-text">Elnaggar.</span></h1>
+                <p class="typed-line mono reveal" aria-live="polite">
+                    <span class="prompt">&gt;</span> <span data-typed>Squad Lead</span><span class="caret" aria-hidden="true"></span>
+                </p>
+                <p class="hero-lede reveal">
+                    I lead a development squad, review code, unblock and mentor engineers, and stay hands-on building RESTful APIs, ERP platforms, healthcare software, and marketplace systems that run in production.
+                </p>
+                <div class="hero-actions reveal">
+                    <a class="btn btn-primary" href="#projects">
+                        View my work <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a class="btn btn-ghost" href="assets/Dina-Abdelaziz-Elnaggar-CV.pdf" download>
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV
+                    </a>
                 </div>
-
-                <aside class="hero-panel reveal" aria-label="Current role snapshot">
-                    <div class="panel-header">
-                        <span class="status-dot"></span>
-                        <span>Current Focus</span>
-                    </div>
-                    <div class="system-card primary-system">
-                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
-                        <div>
-                            <h2>Leading a full stack squad</h2>
-                            <p>Planning work, reviewing code, and mentoring engineers on Canadian healthcare, privacy, ERP, and marketplace platforms.</p>
-                        </div>
-                    </div>
-                    <div class="metric-grid">
-                        <div>
-                            <strong>3+</strong>
-                            <span>Years</span>
-                        </div>
-                        <div>
-                            <strong>10+</strong>
-                            <span>Projects</span>
-                        </div>
-                        <div>
-                            <strong>4</strong>
-                            <span>Domains</span>
-                        </div>
-                    </div>
-                    <div class="stack-strip">
-                        <span>Laravel</span>
-                        <span>Node.js</span>
-                        <span>React</span>
-                        <span>Next.js</span>
-                        <span>AWS</span>
-                        <span>AI</span>
-                    </div>
-                </aside>
+                <div class="hero-social reveal">
+                    <a href="https://github.com/DinaElnaggar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/dina-elnaggar-77d" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                    <a href="mailto:dinaabdelaziz514@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+                    <span class="mono muted">New Cairo, Egypt</span>
+                </div>
             </div>
+
+            <div class="code-window spot reveal" aria-label="Profile summary as code">
+                <div class="window-bar">
+                    <span class="dots"><i></i><i></i><i></i></span>
+                    <span class="mono file-name">dina.ts</span>
+                    <span class="mono muted">TypeScript</span>
+                </div>
+<pre class="code mono"><code><span class="ln" style="--i:0"><span class="c">// whoami</span></span>
+<span class="ln" style="--i:1"><span class="k">const</span> <span class="v">dina</span> <span class="o">=</span> {</span>
+<span class="ln" style="--i:2">  <span class="p">role</span>: <span class="s">"Squad Lead &amp; Full Stack Engineer"</span>,</span>
+<span class="ln" style="--i:3">  <span class="p">experience</span>: <span class="s">"3+ years"</span>,</span>
+<span class="ln" style="--i:4">  <span class="p">stack</span>: [<span class="s">"Laravel"</span>, <span class="s">"Node.js"</span>, <span class="s">"Next.js"</span>, <span class="s">"AWS"</span>],</span>
+<span class="ln" style="--i:5">  <span class="p">domains</span>: [<span class="s">"healthcare"</span>, <span class="s">"ERP"</span>, <span class="s">"marketplaces"</span>],</span>
+<span class="ln" style="--i:6">  <span class="p">leads</span>: <span class="s">"a full stack squad"</span>,</span>
+<span class="ln" style="--i:7">  <span class="p">aiAssisted</span>: <span class="b">true</span>,</span>
+<span class="ln" style="--i:8">  <span class="p">ship</span>() { <span class="k">return</span> <span class="s">"secure, reliable systems"</span>; },</span>
+<span class="ln" style="--i:9">};</span></code></pre>
+            </div>
+
+            <dl class="metrics reveal">
+                <div><dt>Years building</dt><dd><span data-count="3">3</span>+</dd></div>
+                <div><dt>Projects live in production</dt><dd><span data-count="10">10</span>+</dd></div>
+                <div><dt>Business domains</dt><dd><span data-count="4">4</span></dd></div>
+                <div><dt>Countries served</dt><dd><span data-count="2">2</span></dd></div>
+            </dl>
         </section>
 
-        <section id="about" class="about section-band">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Profile</p>
-                <h2>Leading a squad while building secure, full stack business platforms.</h2>
+        <!-- Tech marquee -->
+        <div class="marquee" aria-label="Technologies I work with">
+            <div class="marquee-track">
+                <span>Laravel</span><span>Node.js</span><span>React.js</span><span>Next.js</span><span>TypeScript</span><span>MySQL</span><span>Supabase</span><span>Livewire</span><span>AWS S3</span><span>AWS SNS</span><span>Stripe</span><span>Docker</span><span>REST APIs</span><span>Microservices</span>
+                <span aria-hidden="true">Laravel</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">React.js</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">TypeScript</span><span aria-hidden="true">MySQL</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">Livewire</span><span aria-hidden="true">AWS S3</span><span aria-hidden="true">AWS SNS</span><span aria-hidden="true">Stripe</span><span aria-hidden="true">Docker</span><span aria-hidden="true">REST APIs</span><span aria-hidden="true">Microservices</span>
             </div>
+        </div>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <header class="section-head reveal">
+                <p class="section-tag mono"><span>01.</span> about</p>
+                <h2>Leading a squad while building secure, full stack business platforms.</h2>
+            </header>
+
             <div class="about-grid">
                 <div class="about-copy reveal">
                     <p>
-                        As a Squad Lead, I plan and distribute work, review pull requests, unblock teammates when they get stuck, and help engineers learn and grow through pairing and feedback. I also stay hands-on as a full stack engineer on platforms where reliability matters: healthcare workflows, privacy services, ERP modules, marketplace portals, and e-commerce systems.
+                        As a <strong>Squad Lead</strong>, I plan and distribute work, review pull requests, unblock teammates when they get stuck, and help engineers grow through pairing and feedback. I also stay hands-on as a full stack engineer on platforms where reliability matters: healthcare workflows, privacy services, ERP modules, marketplace portals, and e-commerce systems.
                     </p>
                     <p>
-                        My work spans Laravel, Node.js, React.js, Next.js, MySQL, RESTful APIs, API security, SQL/Eloquent optimization, AWS S3, AWS SNS, Stripe, and third-party integrations. I use AI prompting and AI-assisted tools to move faster on development, code review, debugging, and documentation, while balancing new features with production support and performance work.
+                        My work spans Laravel, Node.js, React.js, Next.js, MySQL, RESTful APIs, API security, SQL/Eloquent optimization, AWS S3, AWS SNS, Stripe, and third-party integrations. I use AI prompting and AI-assisted tools to move faster on development, code review, debugging, and documentation.
                     </p>
+                    <div class="edu-card">
+                        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                        <div>
+                            <strong>B.Sc. Management Information Systems</strong>
+                            <span>El-Shourok Academy, Egypt · 2019 – 2023</span>
+                            <span>Arabic (native) · English (fluent)</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="focus-grid reveal" aria-label="Backend capabilities">
-                    <div class="focus-item">
+
+                <div class="focus-grid">
+                    <article class="focus-item spot reveal">
                         <i class="fa-solid fa-people-group" aria-hidden="true"></i>
                         <h3>Team Leadership</h3>
                         <p>Task planning, code review, unblocking the team, and mentoring engineers.</p>
-                    </div>
-                    <div class="focus-item">
+                    </article>
+                    <article class="focus-item spot reveal">
                         <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                         <h3>AI-Assisted Engineering</h3>
                         <p>Prompt engineering and AI tools for faster coding, reviews, and debugging.</p>
-                    </div>
-                    <div class="focus-item">
+                    </article>
+                    <article class="focus-item spot reveal">
                         <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
                         <h3>Full Stack Delivery</h3>
                         <p>APIs, databases, and React, Next.js, Vue.js, and Blade interfaces, shipped and supported in production.</p>
-                    </div>
-                    <div class="focus-item">
+                    </article>
+                    <article class="focus-item spot reveal">
                         <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
-                        <h3>Healthcare & Privacy</h3>
+                        <h3>Healthcare &amp; Privacy</h3>
                         <p>HIPAA-compliant systems, PII/PHI handling, and secure API access patterns.</p>
-                    </div>
-                    <div class="focus-item">
-                        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
-                        <h3>Cloud Integrations</h3>
-                        <p>AWS S3, AWS SNS, Stripe payments, SMS, email, and external service APIs.</p>
-                    </div>
-                    <div class="focus-item">
-                        <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
-                        <h3>Business Platforms</h3>
-                        <p>ERP systems, multi-portal marketplaces, dashboards, and workflow automation.</p>
-                    </div>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section id="experience" class="experience section-band">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Experience</p>
-                <h2>3+ years across healthcare, ERP, and commerce platforms, now leading a squad.</h2>
-            </div>
+        <!-- Experience -->
+        <section id="experience" class="section">
+            <header class="section-head reveal">
+                <p class="section-tag mono"><span>02.</span> experience</p>
+                <h2>3+ years across healthcare, ERP, and commerce, now leading a squad.</h2>
+            </header>
 
-            <div class="timeline" aria-label="Professional experience timeline">
-                <article class="timeline-card reveal">
-                    <div class="timeline-meta">
-                        <span>Jan 2026 - Present</span>
-                        <span>Hybrid</span>
-                    </div>
-                    <div class="timeline-body">
+            <p class="mono terminal-cmd reveal"><span class="prompt">$</span> git log --author="dina" --oneline</p>
+
+            <ol class="timeline">
+                <li class="timeline-item reveal">
+                    <span class="node is-current" aria-hidden="true"></span>
+                    <article class="timeline-card spot">
+                        <div class="timeline-meta mono">
+                            <span class="branch">HEAD → main</span>
+                            <span>Jan 2026 – Present</span>
+                            <span>Hybrid</span>
+                        </div>
                         <h3>Squad Lead &amp; Full Stack Engineer</h3>
-                        <p class="company">Orthoplex Solutions, Egypt / Canada</p>
+                        <p class="company">Orthoplex Solutions · Egypt / Canada</p>
                         <ul>
                             <li>Lead a development squad: break down requirements, plan and assign tasks, and own delivery of features end to end.</li>
                             <li>Review pull requests to keep code quality, security, and architecture consistent across the team's projects.</li>
                             <li>Unblock teammates on technical problems and mentor engineers through pairing, code-review feedback, and knowledge sharing.</li>
-                            <li>Work hands-on as a full stack engineer on Canadian healthcare, privacy, ERP, and marketplace platforms using Laravel, Node.js, MySQL, and AWS services.</li>
-                            <li>Contribute to HIPAA-compliant healthcare systems, including a multi-tenant SaaS medical ERP/workflow platform supporting secure clinical operations and patient-related workflows.</li>
-                            <li>Build backend modules, REST APIs, database logic, Stripe payments, AWS S3, AWS SNS, and external service integrations.</li>
-                            <li>Work on privacy-focused microservice architecture for securing sensitive PII/PHI data and exposing secure integration APIs.</li>
-                            <li>Support a Canadian multi-portal marketplace/e-commerce platform with customer, vendor, and admin workflows.</li>
-                            <li>Maintain production systems through bug fixing, SQL/Eloquent optimization, performance improvements, and new business features.</li>
+                            <li>Contribute to HIPAA-compliant healthcare systems, including a multi-tenant SaaS medical ERP/workflow platform.</li>
+                            <li>Build backend modules, REST APIs, Stripe payments, AWS S3, AWS SNS, and external service integrations.</li>
+                            <li>Work on privacy-focused microservice architecture for securing sensitive PII/PHI data.</li>
+                            <li>Support a Canadian multi-portal marketplace with customer, vendor, and admin workflows.</li>
                             <li>Use AI prompting and AI-assisted tools to speed up development, code review, debugging, and documentation for the squad.</li>
                         </ul>
-                    </div>
-                </article>
+                        <div class="tag-row"><span>Laravel</span><span>Node.js</span><span>MySQL</span><span>AWS</span><span>Stripe</span></div>
+                    </article>
+                </li>
 
-                <article class="timeline-card reveal">
-                    <div class="timeline-meta">
-                        <span>Jan 2025 - Jan 2026</span>
-                        <span>Onsite</span>
-                    </div>
-                    <div class="timeline-body">
+                <li class="timeline-item reveal">
+                    <span class="node" aria-hidden="true"></span>
+                    <article class="timeline-card spot">
+                        <div class="timeline-meta mono">
+                            <span>Jan 2025 – Jan 2026</span>
+                            <span>Onsite</span>
+                        </div>
                         <h3>Full Stack Developer</h3>
-                        <p class="company">EEC Group, Egypt</p>
+                        <p class="company">EEC Group · Egypt</p>
                         <ul>
-                            <li>Developed and maintained a large-scale ERP system using Laravel for HR, payroll, attendance, and approval workflows.</li>
+                            <li>Developed and maintained a large-scale Laravel ERP system for HR, payroll, attendance, and approval workflows.</li>
                             <li>Provided technical support and production bug fixing to keep live systems reliable for active business users.</li>
-                            <li>Wrote and optimized complex SQL queries and Laravel Eloquent logic to improve performance and data accuracy.</li>
+                            <li>Wrote and optimized complex SQL queries and Eloquent logic to improve performance and data accuracy.</li>
                         </ul>
-                    </div>
-                </article>
+                        <div class="tag-row"><span>Laravel</span><span>SQL</span><span>ERP</span></div>
+                    </article>
+                </li>
 
-                <article class="timeline-card reveal">
-                    <div class="timeline-meta">
-                        <span>Jan 2024 - Jan 2025</span>
-                        <span>Hybrid</span>
-                    </div>
-                    <div class="timeline-body">
+                <li class="timeline-item reveal">
+                    <span class="node" aria-hidden="true"></span>
+                    <article class="timeline-card spot">
+                        <div class="timeline-meta mono">
+                            <span>Jan 2024 – Jan 2025</span>
+                            <span>Hybrid</span>
+                        </div>
                         <h3>Full Stack Developer</h3>
-                        <p class="company">The Tailors Dev Company, Egypt</p>
+                        <p class="company">The Tailors Dev Company · Egypt</p>
                         <ul>
                             <li>Built and deployed e-commerce platform backend services using Laravel and MySQL.</li>
                             <li>Designed API authentication with Laravel Sanctum and JWT for secure data transactions.</li>
-                            <li>Developed backend and frontend components using Laravel, Blade, HTML, CSS, and JavaScript.</li>
                             <li>Integrated SMS, payment gateways, email notifications, and RESTful APIs for mobile app consumption.</li>
                         </ul>
+                        <div class="tag-row"><span>Laravel</span><span>Sanctum</span><span>JWT</span><span>REST</span></div>
+                    </article>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <header class="section-head reveal">
+                <p class="section-tag mono"><span>03.</span> work</p>
+                <h2>Things I've built and shipped.</h2>
+            </header>
+
+            <!-- Featured, live projects -->
+            <div class="featured-grid">
+                <article class="featured-card spot reveal">
+                    <div class="browser-bar">
+                        <span class="dots"><i></i><i></i><i></i></span>
+                        <span class="url mono"><i class="fa-solid fa-lock" aria-hidden="true"></i> clinic-scheduler-rouge.vercel.app</span>
+                    </div>
+                    <div class="featured-body">
+                        <div class="featured-top">
+                            <span class="badge badge-live"><span class="status-dot"></span> Live</span>
+                            <span class="mono muted">Featured · Next.js</span>
+                        </div>
+                        <h3><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Clinic Scheduler</h3>
+                        <p>Scheduling app for a two-branch physiotherapy clinic that replaced its Excel sheets.</p>
+                        <ul class="feature-list">
+                            <li>Day and month calendars with one colored column per doctor</li>
+                            <li>Waiting list with "slot free" phone push alerts</li>
+                            <li>Patient notes history and passkey (Face ID) login</li>
+                            <li>Row-level security rules enforced in Postgres</li>
+                        </ul>
+                        <div class="tag-row"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Tailwind</span><span>Vercel</span></div>
+                        <a class="project-link" href="https://clinic-scheduler-rouge.vercel.app" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+
+                <article class="featured-card spot reveal">
+                    <div class="browser-bar">
+                        <span class="dots"><i></i><i></i><i></i></span>
+                        <span class="url mono"><i class="fa-solid fa-lock" aria-hidden="true"></i> box21fc.com</span>
+                    </div>
+                    <div class="featured-body">
+                        <div class="featured-top">
+                            <span class="badge badge-live"><span class="status-dot"></span> Production</span>
+                            <span class="mono muted">Featured · Laravel</span>
+                        </div>
+                        <h3><i class="fa-solid fa-dumbbell" aria-hidden="true"></i> BOX21 Gym Management</h3>
+                        <p>Gym management platform running in production for a real gym.</p>
+                        <ul class="feature-list">
+                            <li>Memberships and attendance management</li>
+                            <li>Hikvision access-control integration</li>
+                            <li>Real-time updates over WebSockets (Reverb)</li>
+                            <li>Installable PWA with phone push notifications</li>
+                        </ul>
+                        <div class="tag-row"><span>Laravel</span><span>Livewire</span><span>Reverb</span><span>Redis</span><span>Docker</span></div>
+                        <a class="project-link" href="https://box21fc.com/" target="_blank" rel="noopener">Live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                     </div>
                 </article>
             </div>
-        </section>
 
-        <section id="projects" class="projects section-band">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Systems</p>
-                <h2>Selected platform work and backend product areas.</h2>
+            <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+                <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">all</button>
+                <button class="filter-btn" type="button" data-filter="healthcare" aria-pressed="false">healthcare</button>
+                <button class="filter-btn" type="button" data-filter="erp" aria-pressed="false">erp</button>
+                <button class="filter-btn" type="button" data-filter="commerce" aria-pressed="false">commerce</button>
+                <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">backend</button>
             </div>
 
             <div class="projects-grid">
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
-                    <h3>Clinic Scheduler</h3>
-                    <p>Scheduling app for a two-branch physiotherapy clinic: day and month calendars per doctor, waiting list with "slot free" push alerts, patient notes history, and passkey (Face ID) login. Replaced the clinic's Excel sheets.</p>
-                    <div class="tag-row">
-                        <span>Next.js</span>
-                        <span>TypeScript</span>
-                        <span>Supabase</span>
-                        <span>Vercel</span>
-                    </div>
-                    <a class="project-link" href="https://clinic-scheduler-rouge.vercel.app" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></div>
-                    <h3>BOX21 Gym Management</h3>
-                    <p>Gym management platform with memberships, attendance, Hikvision access-control integration, real-time updates over WebSockets, and an installable PWA with phone push notifications.</p>
-                    <div class="tag-row">
-                        <span>Laravel</span>
-                        <span>Livewire</span>
-                        <span>Reverb</span>
-                        <span>Docker</span>
-                    </div>
-                    <a class="project-link" href="https://box21fc.com/" target="_blank" rel="noopener">Live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i></div>
-                    <h3>Multi-Tenant Healthcare SaaS Platform</h3>
+                <article class="project-card spot reveal" data-cat="healthcare">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-notes-medical project-glyph" aria-hidden="true"></i></div>
+                    <h3>Multi-Tenant Healthcare SaaS</h3>
                     <p>Multi-tenant SaaS medical ERP/workflow platform supporting secure clinical operations, patient-related workflows, and tenant-isolated data.</p>
-                    <div class="tag-row">
-                        <span>Laravel</span>
-                        <span>Multi-Tenancy</span>
-                        <span>SaaS</span>
-                        <span>HIPAA</span>
-                    </div>
+                    <div class="tag-row"><span>Laravel</span><span>Multi-Tenancy</span><span>HIPAA</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></div>
+                <article class="project-card spot reveal" data-cat="healthcare backend">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-user-lock project-glyph" aria-hidden="true"></i></div>
                     <h3>Privacy Microservice Architecture</h3>
                     <p>API-driven backend services for protecting sensitive PII/PHI data and enabling secure integration with other systems.</p>
-                    <div class="tag-row">
-                        <span>Microservices</span>
-                        <span>Secure APIs</span>
-                        <span>PII/PHI</span>
-                    </div>
+                    <div class="tag-row"><span>Microservices</span><span>Secure APIs</span><span>PII/PHI</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></div>
+                <article class="project-card spot reveal" data-cat="commerce">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-store project-glyph" aria-hidden="true"></i></div>
                     <h3>Canadian Marketplace Platform</h3>
-                    <p>Multi-portal marketplace and e-commerce backend with customer, vendor, and admin workflows similar to service marketplaces.</p>
-                    <div class="tag-row">
-                        <span>Marketplace</span>
-                        <span>Stripe</span>
-                        <span>Multi-Portal</span>
-                    </div>
+                    <p>Multi-portal marketplace and e-commerce backend with customer, vendor, and admin workflows.</p>
+                    <div class="tag-row"><span>Marketplace</span><span>Stripe</span><span>Multi-Portal</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-building-user" aria-hidden="true"></i></div>
+                <article class="project-card spot reveal" data-cat="erp">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-building-user project-glyph" aria-hidden="true"></i></div>
                     <h3>EEC Internal ERP System</h3>
-                    <p>Internal company ERP platform for EEC Group, built to manage HR, payroll, attendance, approvals, employee workflows, and business operations.</p>
-                    <div class="tag-row">
-                        <span>Laravel</span>
-                        <span>ERP</span>
-                        <span>Internal System</span>
-                    </div>
+                    <p>Internal ERP platform for EEC Group managing HR, payroll, attendance, approvals, and employee workflows.</p>
+                    <div class="tag-row"><span>Laravel</span><span>ERP</span><span>MySQL</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
-                    <h3>Production Support & Optimization</h3>
+                <article class="project-card spot reveal" data-cat="backend">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-gauge-high project-glyph" aria-hidden="true"></i></div>
+                    <h3>Production Support &amp; Optimization</h3>
                     <p>Bug fixing, query tuning, Eloquent optimization, and feature delivery across active business platforms.</p>
-                    <div class="tag-row">
-                        <span>MySQL</span>
-                        <span>Eloquent</span>
-                        <span>Performance</span>
-                    </div>
+                    <div class="tag-row"><span>MySQL</span><span>Eloquent</span><span>Performance</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-car" aria-hidden="true"></i></div>
-                    <h3>Fahs Vehicle Inspection Platform</h3>
+                <article class="project-card spot reveal" data-cat="backend">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-car project-glyph" aria-hidden="true"></i></div>
+                    <h3>Fahs Vehicle Inspection</h3>
                     <p>Vehicle inspection and ownership transfer platform with REST APIs, dashboard customization, and SMS integration.</p>
-                    <div class="tag-row">
-                        <span>Laravel</span>
-                        <span>REST API</span>
-                        <span>MySQL</span>
-                    </div>
+                    <div class="tag-row"><span>Laravel</span><span>REST API</span><span>SMS</span></div>
                 </article>
 
-                <article class="project-card reveal">
-                    <div class="project-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></div>
+                <article class="project-card spot reveal" data-cat="commerce">
+                    <div class="project-top"><span class="badge badge-live"><span class="status-dot"></span> Live</span><i class="fa-solid fa-person-running project-glyph" aria-hidden="true"></i></div>
                     <h3>Sports Academy Platform</h3>
                     <p>Fitness platform with online/offline training sessions, courses, nutrition plans, role-based access, and payments.</p>
-                    <div class="tag-row">
-                        <span>Laravel</span>
-                        <span>Payments</span>
-                        <span>Blade</span>
-                    </div>
+                    <div class="tag-row"><span>Laravel</span><span>Payments</span><span>Blade</span></div>
                 </article>
             </div>
         </section>
 
-        <section id="skills" class="skills section-band">
-            <div class="section-heading reveal">
-                <p class="eyebrow">Skills</p>
-                <h2>Leadership, AI, and full stack toolkit for secure, scalable web systems.</h2>
-            </div>
+        <!-- Skills -->
+        <section id="skills" class="section">
+            <header class="section-head reveal">
+                <p class="section-tag mono"><span>04.</span> stack</p>
+                <h2>The toolkit behind secure, scalable web systems.</h2>
+            </header>
 
-            <div class="skills-layout">
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-people-group" aria-hidden="true"></i> Leadership</h3>
-                    <div class="skill-list">
-                        <span>Team Leadership</span>
-                        <span>Code Review</span>
-                        <span>Mentoring</span>
-                        <span>Task Planning</span>
-                        <span>Unblocking Teams</span>
-                        <span>Technical Decisions</span>
-                    </div>
+            <div class="skills-grid">
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">leadership</span>:</h3>
+                    <div class="chip-row"><span>Team Leadership</span><span>Code Review</span><span>Mentoring</span><span>Task Planning</span><span>Technical Decisions</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> AI</h3>
-                    <div class="skill-list">
-                        <span>Prompt Engineering</span>
-                        <span>AI-Assisted Development</span>
-                        <span>AI Code Review</span>
-                        <span>LLM Tools</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">backend</span>:</h3>
+                    <div class="chip-row"><span>Laravel</span><span>Node.js</span><span>PHP</span><span>RESTful APIs</span><span>Eloquent ORM</span><span>Livewire</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Backend</h3>
-                    <div class="skill-list">
-                        <span>Laravel</span>
-                        <span>Node.js</span>
-                        <span>RESTful APIs</span>
-                        <span>PHP</span>
-                        <span>JavaScript</span>
-                        <span>Eloquent ORM</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">frontend</span>:</h3>
+                    <div class="chip-row"><span>React.js</span><span>Next.js</span><span>TypeScript</span><span>Vue.js</span><span>Tailwind</span><span>Blade</span><span>HTML5 / CSS3</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Data</h3>
-                    <div class="skill-list">
-                        <span>MySQL</span>
-                        <span>SQL</span>
-                        <span>SQL Server</span>
-                        <span>MongoDB</span>
-                        <span>Query Optimization</span>
-                        <span>Database Design</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">data</span>:</h3>
+                    <div class="chip-row"><span>MySQL</span><span>PostgreSQL</span><span>Supabase</span><span>SQL Server</span><span>MongoDB</span><span>Query Optimization</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud & Integrations</h3>
-                    <div class="skill-list">
-                        <span>AWS S3</span>
-                        <span>AWS SNS</span>
-                        <span>Stripe</span>
-                        <span>Third-Party APIs</span>
-                        <span>SMS Integrations</span>
-                        <span>Email Notifications</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">cloud</span>:</h3>
+                    <div class="chip-row"><span>AWS S3</span><span>AWS SNS</span><span>Vercel</span><span>Docker</span><span>Stripe</span><span>Third-Party APIs</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-lock" aria-hidden="true"></i> Compliance & Security</h3>
-                    <div class="skill-list">
-                        <span>HIPAA-Compliant Systems</span>
-                        <span>Secure API Design</span>
-                        <span>PII/PHI Data Handling</span>
-                        <span>JWT</span>
-                        <span>OAuth 2.0</span>
-                        <span>API Rate Limiting</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">security</span>:</h3>
+                    <div class="chip-row"><span>HIPAA-Compliant Systems</span><span>PII/PHI Handling</span><span>JWT</span><span>OAuth 2.0</span><span>Rate Limiting</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Architecture</h3>
-                    <div class="skill-list">
-                        <span>Microservices</span>
-                        <span>Multi-Portal Systems</span>
-                        <span>ERP Systems</span>
-                        <span>Marketplace Platforms</span>
-                        <span>MVC</span>
-                        <span>Repository Pattern</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">architecture</span>:</h3>
+                    <div class="chip-row"><span>Microservices</span><span>Multi-Tenancy</span><span>Multi-Portal Systems</span><span>MVC</span><span>Repository Pattern</span></div>
                 </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-display" aria-hidden="true"></i> Frontend</h3>
-                    <div class="skill-list">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>React.js</span>
-                        <span>Next.js</span>
-                        <span>Vue.js</span>
-                        <span>Blade</span>
-                        <span>Bootstrap</span>
-                        <span>jQuery</span>
-                    </div>
-                </article>
-
-                <article class="skill-card reveal">
-                    <h3><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> DevOps & Tools</h3>
-                    <div class="skill-list">
-                        <span>Docker</span>
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>cPanel</span>
-                        <span>AWS</span>
-                    </div>
+                <article class="skill-card spot reveal">
+                    <h3 class="mono"><span class="k">ai</span>:</h3>
+                    <div class="chip-row"><span>Prompt Engineering</span><span>AI-Assisted Development</span><span>AI Code Review</span><span>LLM Tools</span></div>
                 </article>
             </div>
         </section>
 
-        <section class="education section-band" aria-labelledby="education-title">
-            <div class="education-grid reveal">
-                <div>
-                    <p class="eyebrow">Education</p>
-                    <h2 id="education-title">Bachelor's Degree in Management Information Systems</h2>
-                    <p>El-Shourok Academy, Egypt | 2019 - 2023</p>
-                </div>
-                <div class="language-panel">
-                    <h3><i class="fa-solid fa-language" aria-hidden="true"></i> Languages</h3>
-                    <p><strong>Arabic:</strong> Native, written and spoken</p>
-                    <p><strong>English:</strong> Fluent, written and spoken</p>
-                </div>
-            </div>
-        </section>
+        <!-- Contact -->
+        <section id="contact" class="section contact">
+            <div class="contact-card spot reveal">
+                <p class="section-tag mono"><span>05.</span> contact</p>
+                <h2>Let's build something <span class="gradient-text">reliable</span>.</h2>
+                <p class="muted">Open to squad lead, full stack, and backend engineering roles. Based in New Cairo, Egypt, with hybrid experience across Egypt and Canada-facing teams.</p>
 
-        <section id="contact" class="contact section-band">
-            <div class="contact-grid">
-                <div class="section-heading reveal">
-                    <p class="eyebrow">Contact</p>
-                    <h2>Open to squad lead, full stack, and backend engineering roles.</h2>
-                    <p>Based in New Cairo, Egypt, with hybrid experience across Egypt and Canada-facing teams.</p>
+                <div class="terminal mono">
+                    <p><span class="prompt">$</span> contact --dina</p>
+                    <a href="mailto:dinaabdelaziz514@gmail.com"><span class="key">email</span> dinaabdelaziz514@gmail.com</a>
+                    <a href="tel:+201000319900"><span class="key">phone</span> +201000319900</a>
+                    <a href="https://www.linkedin.com/in/dina-elnaggar-77d" target="_blank" rel="noopener noreferrer"><span class="key">linkedin</span> in/dina-elnaggar-77d</a>
+                    <a href="https://github.com/DinaElnaggar" target="_blank" rel="noopener noreferrer"><span class="key">github</span> DinaElnaggar</a>
                 </div>
 
-                <div class="contact-card reveal">
-                    <a href="mailto:dinaabdelaziz514@gmail.com">
-                        <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                        <span>dinaabdelaziz514@gmail.com</span>
-                    </a>
-                    <a href="tel:+201000319900">
-                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                        <span>+201000319900</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/dina-elnaggar-77d" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/DinaElnaggar" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-github" aria-hidden="true"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="assets/Dina-Abdelaziz-Elnaggar-CV.pdf" download>
-                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                        <span>Download CV</span>
-                    </a>
+                <div class="hero-actions center">
+                    <a class="btn btn-primary" href="mailto:dinaabdelaziz514@gmail.com"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Say hello</a>
+                    <button class="btn btn-ghost" type="button" data-copy="dinaabdelaziz514@gmail.com"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span>Copy email</span></button>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
-        <p>&copy; 2026 Dina Abdelaziz Elnaggar. All rights reserved.</p>
+    <footer class="footer mono">
+        <p>Designed &amp; built by Dina Abdelaziz Elnaggar · &copy; 2026</p>
     </footer>
 
     <button class="back-to-top" type="button" aria-label="Back to top" data-back-to-top>
