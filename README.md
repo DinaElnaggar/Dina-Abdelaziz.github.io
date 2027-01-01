@@ -8,14 +8,16 @@ Static GitHub Pages portfolio for Dina Abdelaziz Elnaggar, positioned around squ
 - Squad lead / full stack hero, profile, experience, systems, skills, education, and contact sections
 - Downloadable CV asset in `assets/Dina-Abdelaziz-Elnaggar-CV.pdf`
 - Responsive navigation and mobile-friendly layout
-- Lightweight scroll reveal, active navigation state, and back-to-top interaction
+- One font, one accent color, and one movement (project screenshots slide up on scroll)
+- Real screenshots of the live projects in `assets/*.webp`
 
 ## Structure
 
 ```text
 .
 ├── assets/
-│   └── Dina-Abdelaziz-Elnaggar-CV.pdf
+│   ├── Dina-Abdelaziz-Elnaggar-CV.pdf
+│   └── box21.webp, cake.webp, clinic.webp, reprx.webp
 ├── favicon.svg
 ├── index.html
 ├── script.js

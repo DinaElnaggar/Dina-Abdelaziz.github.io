@@ -1,7 +1,7 @@
 {
-  "name": "Dina Abdelaziz Elnaggar - Backend Developer",
+  "name": "Dina Abdelaziz Elnaggar - Squad Lead & Full Stack Engineer",
   "short_name": "Dina Portfolio",
-  "description": "Backend developer portfolio for Dina Abdelaziz Elnaggar.",
+  "description": "Squad lead and full stack engineer portfolio for Dina Abdelaziz Elnaggar.",
   "icons": [
     {
       "src": "favicon.svg",
@@ -10,8 +10,8 @@
       "purpose": "any"
     }
   ],
-  "theme_color": "#10121c",
-  "background_color": "#fffaf3",
+  "theme_color": "#111111",
+  "background_color": "#111111",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"
